@@ -1,0 +1,26 @@
+authentik:
+  postgresql:
+    host: postgres.postgres.svc.calfolguera.com
+    user: authentik
+    password: Welcome1
+  secret_key: "PleaseGenerateASecureKey"
+  error_reporting:
+        enabled: true
+server:
+  volumes:
+    - name: postgres-creds
+      secret:
+        secretName: authentik-postgres-credentials
+  volumeMounts:
+    - name: postgres-creds
+      mountPath: /postgres-creds
+      readOnly: true
+worker:
+  volumes:
+    - name: postgres-creds
+      secret:
+        secretName: authentik-postgres-credentials
+  volumeMounts:
+    - name: postgres-creds
+      mountPath: /postgres-creds
+      readOnly: true
