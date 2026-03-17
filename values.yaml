@@ -1,3 +1,7 @@
+global:
+  image:
+    tag: 2026.2.1
+
 authentik:
   postgresql:
     host: postgres.postgres.svc.calfolguera.com
